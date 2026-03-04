@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Scrum Sync-up Chatbot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/jira-theme.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Login Section -->
+    <div id="login-section" class="section">
+      <div class="login-container">
+        <h1>Daily Scrum Sync-up</h1>
+        <h2>Login</h2>
+        <form id="login-form">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required>
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+        <p id="login-error" class="error"></p>
+        <p class="hint">Default admin: admin / admin123</p>
+      </div>
+    </div>
+
+    <!-- Chatbot Section -->
+    <div id="chatbot-section" class="section hidden">
+      <header class="header">
+        <h1 >LRT 26 PF Sync-up</h1>
+        <div class="user-info">
+          <span id="user-name"></span>
+          <span id="user-role" class="badge"></span>
+          <button id="logout-btn" class="btn btn-secondary">Logout</button>
+        </div>
+      </header>
+      
+      <div class="main-content">
+        <div class="sidebar">
+          <h3>Quick Links</h3>
+          <button id="nav-chatbot" class="nav-btn active"><span class="nav-icon">🤖</span>Chatbot</button>
+          <button id="nav-leave" class="nav-btn"><span class="nav-icon">🏖️</span>Apply Leave</button>
+          <button id="nav-manager" class="nav-btn hidden"><span class="nav-icon">👥</span>Manager Panel</button>
+          <button id="nav-admin" class="nav-btn hidden"><span class="nav-icon">⚙️</span>Admin Dashboard</button>
+        </div>
+        
+        <div class="content">
+          <!-- Chatbot Interface -->
+          <div id="chatbot-panel">
+            <div class="chat-container">
+              <div id="chat-messages" class="chat-messages">
+                <div class="message bot-message">
+                  <div class="message-content">
+                    <p>Hello! 👋 I'm your Daily Scrum Assistant.</p>
+                    <p>Let me ask you a few questions about your work.</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="chat-input-container">
+                <input type="text" id="chat-input" placeholder="Type your answer..." disabled>
+                <button id="mic-btn" class="mic-btn" disabled title="Click to speak">
+                  <span class="mic-icon">🎤</span>
+                </button>
+                <button id="send-btn" class="send-btn" disabled>Send</button>
+              </div>
+              
+              <div id="speech-status" class="speech-status hidden">
+                <span class="pulse">🔴</span> Listening...
+              </div>
+            </div>
+            
+            <div class="standup-form hidden" id="standup-form">
+              <h3>Submit Standup</h3>
+              <div class="form-group">
+                <label>What did you do yesterday?</label>
+                <textarea id="yesterday" rows="3" required></textarea>
+              </div>
+              <div class="form-group">
+                <label>What is your plan for today?</label>
+                <textarea id="today" rows="3" required></textarea>
+              </div>
+              <div class="form-group">
+                <label>Do you have any blockers?</label>
+                <select id="blocker-type">
+                  <option value="none">No Blockers</option>
+                  <option value="technical">Technical Blocker</option>
+                  <option value="managerial">Managerial Blocker</option>
+              
+                </select>
+              </div>
+              <div class="form-group hidden" id="blocker-description-group">
+                <label>Describe your blocker:</label>
+                <textarea id="blocker-description" rows="2"></textarea>
+              </div>
+              <button id="submit-standup" class="btn btn-primary">Submit Standup</button>
+            </div>
+          </div>
+          
+          <!-- Leave Panel -->
+          <div id="leave-panel" class="hidden">
+            <h2>Apply for Leave</h2>
+            <div class="panel-section">
+              <form id="apply-leave-form" class="leave-form">
+                <div class="form-group">
+                  <label for="leave-date">Select Date:</label>
+                  <input type="date" id="leave-date" required>
+                </div>
+                <div class="form-group">
+                  <label for="leave-type">Leave Type:</label>
+                  <select id="leave-type">
+                    <option value="full_day">Full Day</option>
+                    <option value="half_day">Half Day</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="leave-reason">Reason (Optional):</label>
+                  <textarea id="leave-reason" rows="3" placeholder="Enter reason for leave..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Apply for Leave</button>
+              </form>
+            </div>
+          </div>
+          
+          <!-- Manager Panel -->
+          <div id="manager-panel" class="hidden">
+            <h2>Manager Panel</h2>
+            
+            <div class="panel-section">
+              <h3>Manage Employees</h3>
+              <form id="add-employee-form" class="inline-form">
+                <input type="text" id="emp-username" placeholder="Username" required>
+                <input type="password" id="emp-password" placeholder="Password" required>
+                <input type="text" id="emp-fullname" placeholder="Full Name">
+                <button type="submit" class="btn btn-primary">Add Employee</button>
+              </form>
+            </div>
+            
+            <div class="panel-section">
+              <h3>Your Employees</h3>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Username</th>
+                    <th>Full Name</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="employees-tbody"></tbody>
+              </table>
+            </div>
+            
+            <div class="panel-section">
+              <h3>Team Standups</h3>
+              <div class="date-filter">
+                <input type="date" id="manager-date-filter">
+                <button id="load-team-standups" class="btn btn-secondary">Load</button>
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Employee</th>
+                    <th>Yesterday</th>
+                    <th>Today</th>
+                    <th>Blocker</th>
+                  </tr>
+                </thead>
+                <tbody id="team-standups-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+          
+          <!-- Admin Panel -->
+          <div id="admin-panel" class="hidden">
+            <h2>Admin Dashboard</h2>
+            
+            <div class="panel-section">
+              <h3>Dashboard</h3>
+              <div class="date-filter">
+                <label>Select Date:</label>
+                <input type="date" id="admin-date-filter">
+                <button id="load-dashboard" class="btn btn-primary">Load Dashboard</button>
+              </div>
+              
+              <div class="dashboard-stats" id="dashboard-stats">
+                <div class="stat-card">
+                  <span class="stat-number" id="total-employees">0</span>
+                  <span class="stat-label">Total Employees</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-number" id="submitted-count">0</span>
+                  <span class="stat-label">Submitted</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-number" id="pending-count">0</span>
+                  <span class="stat-label">Pending</span>
+                </div>
+              </div>
+              
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Employee</th>
+                    <th>Manager</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboard-tbody"></tbody>
+              </table>
+            </div>
+
+            <!-- Technical Blockers Section -->
+            <div class="panel-section blocker-section" id="technical-blockers-section">
+              <h3>🔧 Technical Blockers</h3>
+              <p class="blocker-subtitle">Issues that require technical assistance</p>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Employee</th>
+                    <th>Manager</th>
+                    <th>Description</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="technical-blockers-tbody"></tbody>
+              </table>
+              <p id="no-technical-blockers" class="no-data hidden">No technical blockers for this date.</p>
+            </div>
+
+            <!-- Managerial Blockers Section -->
+            <div class="panel-section blocker-section" id="managerial-blockers-section">
+              <h3>👔 Managerial Blockers</h3>
+              <p class="blocker-subtitle">Issues that require managerial attention</p>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Employee</th>
+                    <th>Manager</th>
+                    <th>Description</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="managerial-blockers-tbody"></tbody>
+              </table>
+              <p id="no-managerial-blockers" class="no-data hidden">No managerial blockers for this date.</p>
+            </div>
+            
+            <div class="panel-section">
+              <h3>Manage Managers</h3>
+              <form id="add-manager-form" class="inline-form">
+                <input type="text" id="mgr-username" placeholder="Username" required>
+                <input type="password" id="mgr-password" placeholder="Password" required>
+                <input type="text" id="mgr-fullname" placeholder="Full Name">
+                <button type="submit" class="btn btn-primary">Add Manager</button>
+              </form>
+            </div>
+
+            <div class="panel-section">
+              <h3>Manage Employees</h3>
+              <form id="add-employee-admin-form" class="inline-form">
+                <input type="text" id="emp-admin-username" placeholder="Username" required>
+                <input type="password" id="emp-admin-password" placeholder="Password" required>
+                <input type="text" id="emp-admin-fullname" placeholder="Full Name">
+                <select id="emp-admin-manager" required>
+                  <option value="">Select Manager</option>
+                </select>
+                <button type="submit" class="btn btn-primary">Add Employee</button>
+              </form>
+            </div>
+
+            <div class="panel-section">
+              <h3>All Employees</h3>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Username</th>
+                    <th>Full Name</th>
+                    <th>Manager</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="all-employees-tbody"></tbody>
+              </table>
+            </div>
+            
+            <div class="panel-section">
+              <h3>Organization Hierarchy</h3>
+              <div id="hierarchy-tree"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/leave.js"></script>
+  <script src="js/manager.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+

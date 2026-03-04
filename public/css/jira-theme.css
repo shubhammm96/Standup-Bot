@@ -1,0 +1,831 @@
+/* Atlassian Jira-inspired Theme - Green Variant */
+
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  background: #F4F5F7;
+  min-height: 100vh;
+  color: #172B4D;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+/* Jira-inspired Color Variables */
+:root {
+  /* Primary Green - replacing Jira's blue */
+  --primary-green: #00875A;
+  --primary-green-dark: #006644;
+  --primary-green-light: #B3D4C5;
+  
+  /* Secondary - Jira's blue for accents */
+  --secondary-blue: #0052CC;
+  --secondary-blue-light: #2684FF;
+  
+  /* Backgrounds */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F4F5F7;
+  --bg-tertiary: #EBECF0;
+  
+  /* Text */
+  --text-primary: #172B4D;
+  --text-secondary: #5E6C84;
+  --text-link: #0052CC;
+  
+  /* Status Colors */
+  --success-green: #36B37E;
+  --warning-yellow: #FFAB00;
+  --error-red: #FF5630;
+  --info-blue: #0065FF;
+  
+  /* Borders */
+  --border-color: #DFE1E6;
+  --border-focus: #4C9AFF;
+}
+
+/* Utility Classes */
+.hidden {
+  display: none !important;
+}
+
+.error {
+  color: #DE350B;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.hint {
+  font-size: 12px;
+  color: #6B778C;
+  margin-top: 5px;
+}
+
+/* Login Section */
+#login-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #00875A 0%, #00A680 50%, #36B37E 100%);
+}
+
+.login-container {
+  background: white;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-container h1 {
+  text-align: center;
+  color: #00875A;
+  margin-bottom: 10px;
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.login-container h2 {
+  text-align: center;
+  color: #172B4D;
+  margin-bottom: 30px;
+  font-size: 16px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #172B4D;
+  font-size: 12px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #DFE1E6;
+  border-radius: 3px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #0052CC;
+  box-shadow: 0 0 0 2px rgba(76, 154, 255, 0.2);
+}
+
+/* Buttons */
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-primary {
+  background: #00875A;
+  color: white;
+  width: 100%;
+}
+
+.btn-primary:hover {
+  background: #006644;
+}
+
+.btn-secondary {
+  background: #EBECF0;
+  color: #172B4D;
+}
+
+.btn-secondary:hover {
+  background: #DFE1E6;
+}
+
+.btn-danger {
+  background: #DE350B;
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #BF2600;
+}
+
+.btn-small {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+/* Header - Jira Style */
+.header {
+  background: white;
+  padding: 10px 24px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #DFE1E6;
+}
+
+.header h1 {
+  color: #172B4D;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.badge {
+  background: #0052CC;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.badge.admin {
+  background: #6554C0;
+}
+
+.badge.manager {
+  background: #FF991F;
+}
+
+/* Main Content Layout */
+.main-content {
+  display: flex;
+  min-height: calc(100vh - 54px);
+}
+
+/* Sidebar - Jira Navigation Style */
+.sidebar {
+  width: 220px;
+  background: #F4F5F7;
+  padding: 16px 0;
+  border-right: 1px solid #DFE1E6;
+}
+
+.sidebar h3 {
+  color: #5E6C84;
+  margin-bottom: 16px;
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 0 16px;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 10px 16px;
+  margin: 2px 8px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #172B4D;
+  transition: background-color 0.1s;
+}
+
+.nav-btn:hover {
+  background: #EBECF0;
+}
+
+.nav-btn.active {
+  background: #E3FCEF;
+  color: #006644;
+  border-left: 3px solid #00875A;
+}
+
+.nav-btn .nav-icon {
+  margin-right: 10px;
+  font-size: 16px;
+  width: 24px;
+  text-align: center;
+}
+
+/* Content Area */
+.content {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  background: #FFFFFF;
+}
+
+/* Chatbot Panel */
+.date-selector {
+  background: #F4F5F7;
+  padding: 16px;
+  border-radius: 3px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.date-selector label {
+  font-weight: 600;
+  color: #172B4D;
+  font-size: 14px;
+}
+
+.date-selector input {
+  padding: 8px 12px;
+  border: 2px solid #DFE1E6;
+  border-radius: 3px;
+  font-size: 14px;
+}
+
+.date-selector input:focus {
+  border-color: #0052CC;
+  outline: none;
+}
+
+.chat-container {
+  background: white;
+  border: 1px solid #DFE1E6;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.chat-messages {
+  height: 400px;
+  overflow-y: auto;
+  padding: 16px;
+  background: #FAFBFC;
+}
+
+.message {
+  margin-bottom: 12px;
+  display: flex;
+}
+
+.message.bot-message {
+  justify-content: flex-start;
+}
+
+.message.user-message {
+  justify-content: flex-end;
+}
+
+.message-content {
+  max-width: 70%;
+  padding: 10px 14px;
+  border-radius: 3px;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.bot-message .message-content {
+  background: #F4F5F7;
+  border: 1px solid #EBECF0;
+  border-bottom-left-radius: 8px;
+}
+
+.user-message .message-content {
+  background: #00875A;
+  color: white;
+  /* border-bottom-right-radius: 8px; */
+  border-radius: 10px 10px 10px 10px;
+}
+
+.chat-input-container {
+  display: flex;
+  padding: 16px;
+  background: #FAFBFC;
+  border-top: 1px solid #DFE1E6;
+  gap: 12px;
+}
+
+#chat-input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 2px solid #DFE1E6;
+  border-radius: 3px;
+  font-size: 14px;
+}
+
+#chat-input:focus {
+  outline: none;
+  border-color: #0052CC;
+}
+
+.mic-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 3px;
+  border: 2px solid #DFE1E6;
+  background: white;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #5E6C84;
+}
+
+.mic-btn:hover {
+  background: #EBECF0;
+  border-color: #5E6C84;
+}
+
+.mic-btn.listening {
+  background: #FF5630;
+  border-color: #FF5630;
+  color: white;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.send-btn {
+  padding: 10px 20px;
+  background: #0052CC;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.send-btn:hover {
+  background: #0065FF;
+}
+
+.send-btn:disabled,
+.mic-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.speech-status {
+  padding: 12px 16px;
+  background: #FFF0B3;
+  color: #172B4D;
+  text-align: center;
+  font-size: 14px;
+  border-bottom: 1px solid #FFEA8A;
+}
+
+/* Standup Form */
+.standup-form {
+  background: white;
+  padding: 24px;
+  border: 1px solid #DFE1E6;
+  border-radius: 3px;
+}
+
+.standup-form h3 {
+  margin-bottom: 20px;
+  color: #172B4D;
+  font-size: 20px;
+}
+
+.standup-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #DFE1E6;
+  border-radius: 3px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 80px;
+}
+
+.standup-form textarea:focus {
+  outline: none;
+  border-color: #0052CC;
+}
+
+.standup-form select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #DFE1E6;
+  border-radius: 3px;
+  font-size: 14px;
+}
+
+/* Data Tables - Jira Style */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border: 1px solid #DFE1E6;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 16px;
+}
+
+.data-table th,
+.data-table td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid #DFE1E6;
+}
+
+.data-table th {
+  background: #F4F5F7;
+  color: #5E6C84;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.data-table tr:hover {
+  background: #FAFBFC;
+}
+
+.data-table tr.not-submitted {
+  background: #FFEBE6;
+}
+
+.data-table tr.not-submitted:hover {
+  background: #FFCDB8;
+}
+
+.data-table tr.submitted {
+  background: #E3FCEF;
+}
+
+.data-table tr.submitted:hover {
+  background: #ABF5D1;
+}
+
+.data-table tr.on-leave {
+  background: #FFF0B3;
+}
+
+.data-table tr.on-leave:hover {
+  background: #FFE58F;
+}
+
+/* Panel Sections */
+.panel-section {
+  background: white;
+  padding: 24px;
+  border: 1px solid #DFE1E6;
+  border-radius: 3px;
+  margin-bottom: 24px;
+}
+
+.panel-section h3 {
+  margin-bottom: 20px;
+  color: #172B4D;
+  font-size: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #00875A;
+}
+
+.inline-form {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.inline-form input {
+  padding: 10px 14px;
+  border: 2px solid #DFE1E6;
+  border-radius: 3px;
+  font-size: 14px;
+  flex: 1;
+  min-width: 150px;
+}
+
+.inline-form input:focus {
+  outline: none;
+  border-color: #0052CC;
+}
+
+/* Date Filter */
+.date-filter {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.date-filter input {
+  padding: 10px 14px;
+  border: 2px solid #DFE1E6;
+  border-radius: 3px;
+  font-size: 14px;
+}
+
+.date-filter input:focus {
+  outline: none;
+  border-color: #0052CC;
+}
+
+/* Dashboard Stats - Jira Card Style */
+.dashboard-stats {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  flex: 1;
+  background: white;
+  color: #172B4D;
+  padding: 20px;
+  border-radius: 3px;
+  text-align: center;
+  border: 1px solid #DFE1E6;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.stat-number {
+  display: block;
+  font-size: 32px;
+  font-weight: 600;
+  color: #00875A;
+}
+
+.stat-number.warning {
+  color: #FF991F;
+}
+
+.stat-number.info {
+  color: #0052CC;
+}
+
+.stat-label {
+  display: block;
+  font-size: 12px;
+  color: #5E6C84;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
+/* Hierarchy Tree - Jira Project Style */
+#hierarchy-tree {
+  background: #F4F5F7;
+  padding: 16px;
+  border-radius: 3px;
+  border: 1px solid #DFE1E6;
+}
+
+.manager-group {
+  margin-bottom: 16px;
+  background: white;
+  border: 1px solid #DFE1E6;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.manager-name {
+  font-weight: 600;
+  color: white;
+  padding: 12px 16px;
+  background: #00875A;
+  border-radius: 3px 3px 0 0;
+}
+
+.employee-list {
+  padding: 8px 16px;
+}
+
+.employee-item {
+  padding: 8px 12px;
+  color: #172B4D;
+  border-bottom: 1px solid #EBECF0;
+  font-size: 14px;
+}
+
+.employee-item:last-child {
+  border-bottom: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .main-content {
+    flex-direction: column;
+  }
+  
+  .sidebar {
+    width: 100%;
+    padding: 8px 0;
+  }
+  
+  .nav-btn {
+    display: inline-block;
+    width: auto;
+    margin: 2px 4px;
+    padding: 8px 12px;
+  }
+  
+  .header {
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px 16px;
+  }
+  
+  .dashboard-stats {
+    flex-direction: column;
+  }
+  
+  .inline-form {
+    flex-direction: column;
+  }
+  
+  .inline-form input,
+  .inline-form button {
+    width: 100%;
+  }
+  
+  .date-filter {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* Scrollbar Styling - Jira Style */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4F5F7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C1C7D0;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A5ADBA;
+}
+
+/* Blocker Sections - Jira Issue Type Colors */
+.blocker-section {
+  border-left: 4px solid #6554C0;
+  background-color: #F4F5F7;
+}
+
+.blocker-section h3 {
+  color: #6554C0;
+}
+
+.blocker-section h3::before {
+  content: "🔴 ";
+}
+
+#technical-blockers-section h3::before {
+  content: "🐛 ";
+}
+
+#managerial-blockers-section {
+  border-left-color: #FF991F;
+}
+
+#managerial-blockers-section h3 {
+  color: #FF991F;
+}
+
+#managerial-blockers-section h3::before {
+  content: "⚠️ ";
+}
+
+.blocker-subtitle {
+  color: #5E6C84;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.no-data {
+  color: #6B778C;
+  font-style: italic;
+  padding: 20px;
+  text-align: center;
+  background: #FAFBFC;
+  border-radius: 3px;
+}
+
+/* Jira-specific: Issue Type Badges */
+.issue-type {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.issue-type.bug {
+  background: #FFEBE6;
+  color: #DE350B;
+}
+
+.issue-type.story {
+  background: #E3FCEF;
+  color: #006644;
+}
+
+.issue-type.task {
+  background: #DEEBFF;
+  color: #0052CC;
+}
+
+/* Transition Animations */
+.fade-in {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Focus States - Jira Style */
+*:focus-visible {
+  outline: 2px solid #0052CC;
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #0052CC;
+  outline-offset: 2px;
+}
+
